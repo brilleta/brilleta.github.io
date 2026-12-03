@@ -1,11 +1,4 @@
-import {
-  animate,
-  motion,
-  useInView,
-  useMotionValue,
-  useReducedMotion,
-  useTransform,
-} from 'motion/react'
+import { animate, m, useInView, useMotionValue, useReducedMotion, useTransform } from 'motion/react'
 import { useEffect, useRef } from 'react'
 
 interface AnimatedNumberProps {
@@ -37,7 +30,7 @@ export function AnimatedNumber({ value, duration = 1.2 }: AnimatedNumberProps) {
 
   return (
     <span ref={ref} className="tabular-nums">
-      <motion.span aria-hidden>{rounded}</motion.span>
+      <m.span aria-hidden>{rounded}</m.span>
       <span className="sr-only">{value}</span>
     </span>
   )

@@ -14,7 +14,8 @@ export interface Profile {
   bio: Localized<string[]>
   keyFacts: Localized<string[]>
   yearsOfExperience: number
-  photo?: string
+  /** Chemins relatifs à la racine du site (dossier public/), servis en plusieurs tailles. */
+  photo?: { src: string; srcSet: string }
 }
 
 export interface SkillGroup {

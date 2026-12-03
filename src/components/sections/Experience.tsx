@@ -1,5 +1,5 @@
 import { Briefcase, GraduationCap } from 'lucide-react'
-import { motion, useReducedMotion, useScroll, useSpring } from 'motion/react'
+import { m, useReducedMotion, useScroll, useSpring } from 'motion/react'
 import { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { experiences } from '../../data/experiences'
@@ -61,7 +61,7 @@ function Timeline({ items }: { items: ExperienceItem[] }) {
         aria-hidden
         className="absolute top-3 bottom-3 left-[11px] w-0.5 rounded-full bg-border"
       />
-      <motion.div
+      <m.div
         aria-hidden
         style={{ scaleY: reduceMotion ? 1 : progress }}
         className="absolute top-3 bottom-3 left-[11px] w-0.5 origin-top rounded-full bg-linear-to-b from-accent-2 to-accent"

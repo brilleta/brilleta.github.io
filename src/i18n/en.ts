@@ -1,13 +1,19 @@
 import type { Translation } from './fr'
 
 export const en: Translation = {
+  meta: {
+    title: 'Aurélien Brillet — Full Stack Developer Java / React',
+    description:
+      'Portfolio of Aurélien Brillet, Full Stack Developer (Java, Spring Boot, React, TypeScript): 6 years building industrial web applications powered by AI. Available for a new assignment.',
+  },
   skipLink: 'Skip to content',
   common: {
     newTab: 'new tab',
   },
   nav: {
     label: 'Main navigation',
-    home: 'Home',
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu',
     about: 'About',
     projects: 'Projects',
     experience: 'Experience',

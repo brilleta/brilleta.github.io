@@ -5,7 +5,7 @@ describe('App', () => {
   it('assemble le header, le hero et la section À propos', () => {
     render(<App />)
 
-    expect(screen.getByRole('link', { name: 'Accueil' })).toHaveTextContent('aurelien.dev')
+    expect(screen.getByRole('link', { name: 'aurelien.dev' })).toHaveAttribute('href', '#top')
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Aurélien Brillet')
     expect(
       screen.getByRole('region', { name: 'Du besoin métier à la production' }),

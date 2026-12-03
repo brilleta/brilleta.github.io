@@ -1,11 +1,17 @@
 export const fr = {
+  meta: {
+    title: 'Aurélien Brillet — Développeur Full Stack Java / React',
+    description:
+      "Portfolio d'Aurélien Brillet, développeur Full Stack (Java, Spring Boot, React, TypeScript) : 6 ans d'applications web industrielles qui intègrent de l'IA. Disponible pour une nouvelle mission.",
+  },
   skipLink: 'Aller au contenu',
   common: {
     newTab: 'nouvel onglet',
   },
   nav: {
     label: 'Navigation principale',
-    home: 'Accueil',
+    openMenu: 'Ouvrir le menu',
+    closeMenu: 'Fermer le menu',
     about: 'À propos',
     projects: 'Projets',
     experience: 'Parcours',

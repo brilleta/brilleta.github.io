@@ -1,4 +1,4 @@
-import { motion } from 'motion/react'
+import { m } from 'motion/react'
 import { useRef, type PointerEvent, type ReactNode } from 'react'
 import { cn } from '../../lib/cn'
 
@@ -25,7 +25,7 @@ export function BentoCard({ children, className, delay = 0 }: BentoCardProps) {
   }
 
   return (
-    <motion.div
+    <m.div
       ref={ref}
       onPointerMove={trackPointer}
       initial={{ opacity: 0, y: 24 }}
@@ -47,6 +47,6 @@ export function BentoCard({ children, className, delay = 0 }: BentoCardProps) {
         }}
       />
       <div className="relative h-full">{children}</div>
-    </motion.div>
+    </m.div>
   )
 }

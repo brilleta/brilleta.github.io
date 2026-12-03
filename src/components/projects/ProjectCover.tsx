@@ -1,4 +1,4 @@
-import { motion } from 'motion/react'
+import { m } from 'motion/react'
 import { useLocalize } from '../../i18n/useLocalize'
 import { cn } from '../../lib/cn'
 import type { Project } from '../../types/content'
@@ -20,7 +20,7 @@ export function ProjectCover({ project, layoutId, className }: ProjectCoverProps
   const image = project.images?.[0]
 
   return (
-    <motion.div
+    <m.div
       layoutId={layoutId}
       className={cn(
         'relative aspect-video overflow-hidden bg-linear-to-br from-accent-2 via-accent to-fuchsia-500',
@@ -50,6 +50,6 @@ export function ProjectCover({ project, layoutId, className }: ProjectCoverProps
           {project.name}
         </div>
       )}
-    </motion.div>
+    </m.div>
   )
 }

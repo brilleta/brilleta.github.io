@@ -1,5 +1,5 @@
 import { ArrowUpRight, Eye, Mail, Send } from 'lucide-react'
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence, m } from 'motion/react'
 import { useState, type ComponentType, type SVGProps } from 'react'
 import { useTranslation } from 'react-i18next'
 import { revealEmail } from '../../data/contact'
@@ -63,7 +63,7 @@ function EmailCard() {
         <div className="mt-auto">
           <AnimatePresence mode="wait" initial={false}>
             {email === null ? (
-              <motion.div key="hidden" exit={{ opacity: 0, y: -8 }}>
+              <m.div key="hidden" exit={{ opacity: 0, y: -8 }}>
                 <button
                   type="button"
                   onClick={() => setEmail(revealEmail())}
@@ -72,9 +72,9 @@ function EmailCard() {
                   <Eye className="size-4" aria-hidden />
                   {t('contact.reveal')}
                 </button>
-              </motion.div>
+              </m.div>
             ) : (
-              <motion.div
+              <m.div
                 key="visible"
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -93,7 +93,7 @@ function EmailCard() {
                   </a>
                   <CopyButton text={email} />
                 </div>
-              </motion.div>
+              </m.div>
             )}
           </AnimatePresence>
         </div>

@@ -1,4 +1,3 @@
-import photo from '../assets/aurelien.webp'
 import type { Profile } from '../types/content'
 
 export const profile: Profile = {
@@ -38,5 +37,9 @@ export const profile: Profile = {
     ],
   },
   yearsOfExperience: 6,
-  photo,
+  // Photo dans public/ (et non importée) pour être préchargée depuis index.html : c'est l'élément LCP.
+  photo: {
+    src: `${import.meta.env.BASE_URL}images/aurelien-640.webp`,
+    srcSet: `${import.meta.env.BASE_URL}images/aurelien-320.webp 320w, ${import.meta.env.BASE_URL}images/aurelien-640.webp 640w`,
+  },
 }

@@ -1,6 +1,6 @@
 import * as Dialog from '@radix-ui/react-dialog'
 import { ArrowUpRight, Check, ExternalLink, X } from 'lucide-react'
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence, m } from 'motion/react'
 import { useTranslation } from 'react-i18next'
 import { useLocalize } from '../../i18n/useLocalize'
 import { cn } from '../../lib/cn'
@@ -28,7 +28,7 @@ export function ProjectDialog({ project, open }: ProjectDialogProps) {
       {open && (
         <Dialog.Portal forceMount>
           <Dialog.Overlay asChild forceMount>
-            <motion.div
+            <m.div
               className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -39,7 +39,7 @@ export function ProjectDialog({ project, open }: ProjectDialogProps) {
           {/* Conteneur de centrage : il laisse passer les clics vers l'overlay (fermeture au clic extérieur). */}
           <div className="pointer-events-none fixed inset-0 z-50 grid place-items-center p-4 sm:p-6">
             <Dialog.Content asChild forceMount>
-              <motion.div
+              <m.div
                 initial={{ opacity: 0, y: 40, scale: 0.96 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 24, scale: 0.98 }}
@@ -104,7 +104,7 @@ export function ProjectDialog({ project, open }: ProjectDialogProps) {
                 >
                   <X className="size-5" aria-hidden />
                 </Dialog.Close>
-              </motion.div>
+              </m.div>
             </Dialog.Content>
           </div>
         </Dialog.Portal>

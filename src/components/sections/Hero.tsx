@@ -1,5 +1,5 @@
 import { ArrowRight, ArrowUpRight, MapPin } from 'lucide-react'
-import { motion } from 'motion/react'
+import { m } from 'motion/react'
 import { useTranslation } from 'react-i18next'
 import { socialLinks } from '../../data/links'
 import { profile } from '../../data/profile'
@@ -74,7 +74,9 @@ export function Hero() {
             />
             {profile.photo && (
               <img
-                src={profile.photo}
+                src={profile.photo.src}
+                srcSet={profile.photo.srcSet}
+                sizes="(min-width: 1024px) 280px, (min-width: 640px) 50vw, 100vw"
                 alt={t('hero.photoAlt')}
                 width={640}
                 height={640}
@@ -183,7 +185,7 @@ function HeroBackdrop() {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
       <div className="absolute inset-0 bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] mask-[radial-gradient(ellipse_at_top,black_20%,transparent_70%)] bg-size-[48px_48px] opacity-50" />
-      <motion.div
+      <m.div
         className="absolute -top-48 left-1/2 h-112 w-240 -translate-x-1/2 rounded-full bg-accent/25 blur-3xl"
         animate={{ scale: [1, 1.08, 1], opacity: [0.8, 1, 0.8] }}
         transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}

@@ -8,10 +8,15 @@ import { fr } from './fr'
 export const LOCALES: readonly Locale[] = ['fr', 'en']
 export const LANGUAGE_STORAGE_KEY = 'lang'
 
-const syncHtmlLang = (lng: string) => {
+// À chaque changement de langue : attribut lang, titre de l'onglet et description de la page.
+const syncDocument = (lng: string) => {
   document.documentElement.lang = lng
+  document.title = i18n.t('meta.title')
+  document
+    .querySelector('meta[name="description"]')
+    ?.setAttribute('content', i18n.t('meta.description'))
 }
-i18n.on('languageChanged', syncHtmlLang)
+i18n.on('languageChanged', syncDocument)
 
 void i18n
   .use(LanguageDetector)
