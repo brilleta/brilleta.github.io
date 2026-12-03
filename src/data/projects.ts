@@ -1,3 +1,4 @@
+import leFilmLaCover from '../assets/projects/le-film-la.webp'
 import type { Project } from '../types/content'
 
 export const projects: Project[] = [
@@ -5,6 +6,15 @@ export const projects: Project[] = [
     id: 'le-film-la',
     name: 'Mais si ! Le film là !',
     featured: true,
+    images: [
+      {
+        src: leFilmLaCover,
+        alt: {
+          fr: "Page d'accueil de Mais si ! Le film là ! : une barre de recherche avec les modes Classique et IA",
+          en: 'Home page of Mais si ! Le film là !: a search bar with Classic and AI modes',
+        },
+      },
+    ],
     tagline: {
       fr: 'Décris-le mal, on le trouve quand même.',
       en: 'Describe it badly, we will still find it.',

@@ -37,6 +37,16 @@ export const en: Translation = {
     keyFactsTitle: 'In short',
     skillsTitle: 'Skills',
   },
+  projects: {
+    eyebrow: 'Projects',
+    title: 'What I build',
+    openDetails: 'See details',
+    close: 'Close',
+    context: 'Context',
+    highlights: 'Highlights',
+    stack: 'Tech stack',
+    links: 'Links',
+  },
   footer: {
     builtWith: 'Built with React, TypeScript and Tailwind CSS',
   },

@@ -35,6 +35,16 @@ export const fr = {
     keyFactsTitle: 'En bref',
     skillsTitle: 'Compétences',
   },
+  projects: {
+    eyebrow: 'Projets',
+    title: 'Ce que je construis',
+    openDetails: 'Voir le détail',
+    close: 'Fermer',
+    context: 'Contexte',
+    highlights: 'Points forts',
+    stack: 'Stack technique',
+    links: 'Liens',
+  },
   footer: {
     builtWith: 'Conçu avec React, TypeScript et Tailwind CSS',
   },
