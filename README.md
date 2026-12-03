@@ -1,32 +1,52 @@
-# React + TypeScript + Vite
+# aurelien.dev
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Portfolio d'Aurélien Brillet, développeur Full Stack Java / React : **https://brilleta.github.io**
 
-Currently, two official plugins are available:
+Une page unique en grille « bento », en français et en anglais, avec thème clair et sombre.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Stack
 
-## React Compiler
+- React 19, TypeScript, Vite
+- Tailwind CSS v4, Geist
+- motion (animations), Radix Dialog (modale accessible)
+- i18next (FR/EN, clés de traduction typées)
+- Vitest et Testing Library, oxlint, Prettier
+- GitHub Actions : CI sur chaque branche, déploiement sur GitHub Pages depuis `main`
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Démarrer
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```sh
+pnpm install
+pnpm dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+| Script                              | Rôle                                                       |
+| ----------------------------------- | ---------------------------------------------------------- |
+| `pnpm dev`                          | Serveur de développement                                   |
+| `pnpm build`                        | Vérification des types et build de production dans `dist/` |
+| `pnpm preview`                      | Sert le build en local                                     |
+| `pnpm test`                         | Tests (Vitest)                                             |
+| `pnpm lint`                         | oxlint                                                     |
+| `pnpm format` / `pnpm format:check` | Prettier                                                   |
+
+## Modifier le contenu
+
+Tout le contenu est dans des fichiers TypeScript typés, bilingues (`{ fr, en }`), sans toucher aux composants :
+
+| Fichier                            | Contenu                                          |
+| ---------------------------------- | ------------------------------------------------ |
+| `src/data/profile.ts`              | Identité, disponibilité, bio, points clés, photo |
+| `src/data/skills.ts`               | Stack du hero et groupes de compétences          |
+| `src/data/projects.ts`             | Projets (fiche, points forts, liens)             |
+| `src/data/experiences.ts`          | Parcours et formation                            |
+| `src/data/links.ts`                | LinkedIn et GitHub                               |
+| `src/i18n/fr.ts`, `src/i18n/en.ts` | Textes de l'interface                            |
+
+L'adresse email n'est jamais écrite en clair : elle est stockée en morceaux dans `src/data/contact.ts` et assemblée au clic.
+
+## Choix techniques
+
+- **Thème sans flash** : un script inline dans `index.html` applique le thème avant le premier rendu.
+- **Accessibilité** : navigation au clavier, lien d'évitement, `prefers-reduced-motion` respecté, modale avec piège à focus et retour du focus.
+- **Performance** : moteur d'animation chargé après le premier affichage (`LazyMotion`), photo préchargée et servie en plusieurs tailles. Lighthouse : 100 en accessibilité, bonnes pratiques et SEO ; 100 en performance sur desktop.
+- **Tests** : jsdom ne mesure pas la mise en page, donc la sortie de la modale (transition partagée `layoutId`) est vérifiée sur son état fermé ; son retrait du DOM a été vérifié dans un vrai Chrome.
