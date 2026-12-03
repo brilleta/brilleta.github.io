@@ -9,7 +9,10 @@ export interface Profile {
   title: Localized
   location: Localized
   availability: Localized
-  bio: Localized
+  availabilityDetail: Localized
+  tagline: Localized
+  bio: Localized<string[]>
+  keyFacts: Localized<string[]>
   yearsOfExperience: number
   photo?: string
 }
@@ -17,13 +20,16 @@ export interface Profile {
 export interface SkillGroup {
   id: string
   label: Localized
-  skills: string[]
+  /** Une chaîne pour un nom propre (Java, React…), un Localized pour une compétence à traduire. */
+  skills: (string | Localized)[]
 }
 
 export interface ProjectLink {
   kind: 'github' | 'demo' | 'other'
   label: Localized
   url: string
+  /** Précision affichée sous le lien (ex. délai de démarrage d'un hébergement gratuit). */
+  note?: Localized
 }
 
 export interface Project {
@@ -51,8 +57,8 @@ export interface Experience {
   stack: string[]
 }
 
-export interface ContactLink {
-  kind: 'email' | 'linkedin' | 'github' | 'other'
+export interface SocialLink {
+  kind: 'linkedin' | 'github'
   label: string
   url: string
 }

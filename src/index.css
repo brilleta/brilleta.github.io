@@ -41,6 +41,14 @@
   --color-accent-fg: var(--accent-fg);
   --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+
+  --animate-marquee: marquee 35s linear infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(calc(-50% - 0.25rem));
+    }
+  }
 }
 
 @layer base {

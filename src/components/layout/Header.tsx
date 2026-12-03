@@ -1,5 +1,4 @@
 import { useTranslation } from 'react-i18next'
-import { profile } from '../../data/profile'
 import { LangToggle } from './LangToggle'
 import { ThemeToggle } from './ThemeToggle'
 
@@ -11,9 +10,12 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-bg/70 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-        <a href="#top" className="font-mono text-lg font-semibold tracking-tight">
-          {profile.initials}
-          <span className="text-accent">.</span>
+        <a
+          href="#top"
+          aria-label={t('nav.home')}
+          className="font-mono text-lg font-semibold tracking-tight"
+        >
+          aurelien<span className="text-accent">.dev</span>
         </a>
 
         <nav aria-label={t('nav.label')} className="hidden md:block">
