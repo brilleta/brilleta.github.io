@@ -79,7 +79,7 @@ export function Hero() {
                 width={640}
                 height={640}
                 fetchPriority="high"
-                className="absolute inset-x-0 bottom-0 mx-auto h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                className="absolute inset-x-0 bottom-0 mx-auto h-full w-full object-cover object-bottom transition-transform duration-500 group-hover:scale-105"
               />
             )}
           </BentoCard>
@@ -103,7 +103,6 @@ export function Hero() {
             <div className="flex h-full flex-col justify-between gap-4">
               <p className="text-6xl font-bold tracking-tighter">
                 <AnimatedNumber value={profile.yearsOfExperience} />
-                <span className="text-accent">+</span>
               </p>
               <div>
                 <p className="font-semibold">{t('hero.experienceUnit')}</p>
