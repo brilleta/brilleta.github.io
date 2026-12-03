@@ -78,10 +78,10 @@ export function Hero() {
                 srcSet={profile.photo.srcSet}
                 sizes="(min-width: 1024px) 280px, (min-width: 640px) 50vw, 100vw"
                 alt={t('hero.photoAlt')}
-                width={640}
-                height={640}
+                width={720}
+                height={960}
                 fetchPriority="high"
-                className="absolute inset-x-0 bottom-0 mx-auto h-full w-full object-cover object-bottom transition-transform duration-500 group-hover:scale-105"
+                className="absolute inset-x-0 bottom-0 mx-auto h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
               />
             )}
           </BentoCard>
