@@ -2,9 +2,76 @@
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Aurélien Brillet — Développeur Full Stack</title>
+    <title>Aurélien Brillet — Développeur Full Stack Java / React</title>
+    <meta
+      name="description"
+      content="Portfolio d'Aurélien Brillet, développeur Full Stack (Java, Spring Boot, React, TypeScript) : 6 ans d'applications web industrielles qui intègrent de l'IA. Disponible pour une nouvelle mission."
+    />
+    <link rel="canonical" href="https://brilleta.github.io/" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#f8f8fb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c0c12" media="(prefers-color-scheme: dark)" />
+
+    <!-- Aperçu lors d'un partage (LinkedIn, Slack, X…) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://brilleta.github.io/" />
+    <meta property="og:site_name" content="aurelien.dev" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:title" content="Aurélien Brillet — Développeur Full Stack Java / React" />
+    <meta
+      property="og:description"
+      content="6 ans d'applications web industrielles qui intègrent de l'IA, du besoin métier jusqu'à la production. Disponible pour une nouvelle mission."
+    />
+    <meta property="og:image" content="https://brilleta.github.io/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Aperçu du portfolio d'Aurélien Brillet" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Données structurées : aide les moteurs de recherche à identifier la personne -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Aurélien Brillet",
+        "jobTitle": "Développeur Full Stack",
+        "url": "https://brilleta.github.io/",
+        "image": "https://brilleta.github.io/images/aurelien-720.webp",
+        "address": { "@type": "PostalAddress", "addressLocality": "Lille", "addressCountry": "FR" },
+        "knowsAbout": ["Java", "Spring Boot", "React", "TypeScript", "Apache Kafka", "AWS"],
+        "sameAs": ["https://www.linkedin.com/in/brilleta/", "https://github.com/brilleta"]
+      }
+    </script>
+
+    <!-- La photo est l'élément le plus grand du premier écran (LCP) : on la demande tout de suite -->
+    <link
+      rel="preload"
+      as="image"
+      href="/images/aurelien-720.webp"
+      imagesrcset="/images/aurelien-360.webp 360w, /images/aurelien-720.webp 720w"
+      imagesizes="(min-width: 1024px) 280px, (min-width: 640px) 50vw, 100vw"
+      fetchpriority="high"
+    />
+
+    <script>
+      // Applique le thème avant le premier rendu pour éviter un flash clair/sombre.
+      // Même règle que src/hooks/useTheme.ts : choix enregistré, sinon thème du système.
+      ;(function () {
+        var theme
+        try {
+          theme = localStorage.getItem('theme')
+        } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        }
+        document.documentElement.classList.toggle('dark', theme === 'dark')
+        document.documentElement.style.colorScheme = theme
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

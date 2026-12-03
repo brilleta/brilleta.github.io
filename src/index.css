@@ -1,1 +1,72 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Tokens de design : clair par défaut, surchargés par la classe .dark sur <html>. */
+:root {
+  --bg: oklch(0.985 0.004 286);
+  --surface: oklch(1 0 0);
+  --surface-muted: oklch(0.965 0.008 286);
+  --border: oklch(0.91 0.012 286);
+  --fg: oklch(0.21 0.02 286);
+  --muted: oklch(0.48 0.02 286);
+  --accent: oklch(0.53 0.24 288);
+  --accent-2: oklch(0.55 0.2 265);
+  --accent-fg: oklch(0.99 0 0);
+}
+
+.dark {
+  --bg: oklch(0.145 0.014 286);
+  --surface: oklch(0.19 0.018 286);
+  --surface-muted: oklch(0.23 0.02 286);
+  --border: oklch(0.3 0.02 286);
+  --fg: oklch(0.97 0.005 286);
+  --muted: oklch(0.72 0.02 286);
+  --accent: oklch(0.74 0.16 292);
+  --accent-2: oklch(0.72 0.14 265);
+  --accent-fg: oklch(0.16 0.02 286);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-fg: var(--accent-fg);
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+
+  --animate-marquee: marquee 35s linear infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(calc(-50% - 0.25rem));
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply bg-bg font-sans text-fg antialiased transition-colors duration-300;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+}
