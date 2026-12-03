@@ -45,6 +45,28 @@ export const fr = {
     stack: 'Stack technique',
     links: 'Liens',
   },
+  experience: {
+    eyebrow: 'Parcours',
+    title: "Six ans au service de l'industrie",
+    jobsTitle: 'Expériences',
+    educationTitle: 'Formation',
+    present: "aujourd'hui",
+    current: 'En poste',
+  },
+  contact: {
+    eyebrow: 'Contact',
+    title: 'Travaillons ensemble',
+    intro:
+      "Une mission, une question ou simplement envie d'échanger ? Écrivez-moi, je réponds rapidement.",
+    emailTitle: 'Par email',
+    reveal: 'Afficher mon email',
+    copy: "Copier l'adresse",
+    copied: 'Copié !',
+    copyFailed: 'Copie impossible',
+    write: 'Écrire un email',
+    linkedinText: 'Mon parcours et mes recommandations',
+    githubText: 'Le code de mes projets',
+  },
   footer: {
     builtWith: 'Conçu avec React, TypeScript et Tailwind CSS',
   },

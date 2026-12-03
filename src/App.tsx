@@ -4,6 +4,8 @@ import { Footer } from './components/layout/Footer'
 import { Header } from './components/layout/Header'
 import { About } from './components/sections/About'
 import { Hero } from './components/sections/Hero'
+import { Contact } from './components/sections/Contact'
+import { Experience } from './components/sections/Experience'
 import { Projects } from './components/sections/Projects'
 
 function App() {
@@ -24,6 +26,8 @@ function App() {
           <Hero />
           <About />
           <Projects />
+          <Experience />
+          <Contact />
         </main>
         <Footer />
       </div>
