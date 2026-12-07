@@ -60,11 +60,7 @@ export const projects: Project[] = [
       {
         kind: 'demo',
         label: { fr: 'Voir la démo', en: 'Live demo' },
-        url: 'https://le-film-la.onrender.com/',
-        note: {
-          fr: "Hébergement gratuit : le premier chargement peut prendre jusqu'à une minute.",
-          en: 'Free hosting: the first load can take up to a minute.',
-        },
+        url: 'https://lefilmla.brilleta.dpdns.org/',
       },
       {
         kind: 'github',
