@@ -24,9 +24,10 @@ describe('Projects', () => {
     expect(within(dialog).getByText(/outbox transactionnel/)).toBeInTheDocument()
 
     const demo = within(dialog).getByRole('link', { name: 'Voir la démo (nouvel onglet)' })
-    expect(demo).toHaveAttribute('href', 'https://le-film-la.onrender.com/')
+    expect(demo).toHaveAttribute('href', 'https://lefilmla.brilleta.dpdns.org/')
     expect(demo).toHaveAttribute('rel', 'noopener noreferrer')
-    expect(demo).toHaveAccessibleDescription(/premier chargement peut prendre/)
+    // Hébergé sur un VPS toujours actif : plus d'avertissement de démarrage lent.
+    expect(demo).not.toHaveAccessibleDescription()
 
     expect(
       within(dialog).getByRole('link', { name: 'Code du back (nouvel onglet)' }),
