@@ -60,7 +60,7 @@ export const projects: Project[] = [
       {
         kind: 'demo',
         label: { fr: 'Voir la démo', en: 'Live demo' },
-        url: 'https://lefilmla.brilleta.dpdns.org/',
+        url: 'https://lefilmla.brilleta.fr/',
       },
       {
         kind: 'github',
